@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 California House Price Predictor</h1>
+        <p class="subtitle">Predicts median house value using a Random Forest model trained on 20,000+ California housing records (R² = 0.82)</p>
+
+        <form method="POST">
+            {% for name, label, placeholder in fields %}
+            <div class="form-group">
+                <label for="{{ name }}">{{ label }}</label>
+                <input type="number" step="any" id="{{ name }}" name="{{ name }}" placeholder="{{ placeholder }}" required>
+            </div>
+            {% endfor %}
+
+            <div class="form-group">
+                <label for="ocean_proximity">Ocean Proximity</label>
+                <select id="ocean_proximity" name="ocean_proximity">
+                    {% for opt in ocean_options %}
+                    <option value="{{ opt }}">{{ opt }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result success">
+            Predicted Median House Value: <strong>{{ prediction }}</strong>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="result error">{{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
